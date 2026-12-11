@@ -1,7 +1,7 @@
 # 舊振南官網 v2（多頁式 + Supabase）
 
 ```
-前端（消費者）  index / shop / stores / login / account / gift .html
+前端（消費者）  index（一頁式購物流程）/ stores（門市地圖）/ login / account / gift .html
 後台（內部）    /admin/   物流人員、內部員工、主管（依角色顯示不同功能）
 資料庫          Supabase（資訊人員）：資料表、權限規則、稽核紀錄
 ```

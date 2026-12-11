@@ -115,17 +115,8 @@ begin perform require_role('staff','manager');
  update orders set status=p_status where id=p_id; end $$;
 
 -- 權限：先全部收回，再逐項開放
-alter table public.products enable row level security;
-alter table public.profiles enable row level security;
-alter table public.staff enable row level security;
-alter table public.orders enable row level security;
-alter table public.shipments enable row level security;
-alter table public.shipment_events enable row level security;
-alter table public.gifts enable row level security;
-alter table public.replies enable row level security;
-alter table public.events enable row level security;
-alter table public.audit_log enable row level security;
-alter table public.rate_limits enable row level security;create policy products_read on public.products for select using(active);
+alter table public.products,public.profiles,public.staff,public.orders,public.shipments,public.shipment_events,public.gifts,public.replies,public.events,public.audit_log,public.rate_limits enable row level security;
+create policy products_read on public.products for select using(active);
 create policy products_mgr on public.products for all to authenticated using(my_role()='manager') with check(my_role()='manager');
 create policy prof_sel on public.profiles for select to authenticated using(user_id=auth.uid());
 create policy prof_upd on public.profiles for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
